@@ -1,0 +1,147 @@
+# generated: 2026-02-27
+# project: polymarket-trader
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2026-02-27
+project: polymarket-trader
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  # Epic 1: 项目基础设施与配置
+  epic-1: done
+  1-1-project-structure-initialization: done
+  1-2-configuration-management-system: done
+  1-3-logging-system: done
+  1-4-custom-exception-hierarchy: done
+  1-5-retry-mechanism: done
+  1-6-database-initialization: done
+  1-7-pydantic-data-models: done
+  epic-1-retrospective: optional
+
+  # Epic 2: 市场数据获取与筛选
+  epic-2: done
+  2-1-polymarket-api-client: done
+  2-2-market-data-fetch-and-store: done
+  2-3-market-filter-rule-engine: done
+  2-4-market-data-repository: done
+  epic-2-retrospective: optional
+
+  # Epic 3: LLM 智能分析引擎
+  epic-3: done
+  3-1-llm-api-client: done
+  3-2-llm-prompt-template: done
+  3-3-llm-analysis-engine: done
+  3-4-prediction-result-storage: done
+  3-5-edge-calculation: done
+  epic-3-retrospective: optional
+
+  # Epic 4: 风险控制与熔断系统
+  epic-4: done
+  4-1-risk-control-configuration: done
+  4-2-thread-safe-state-management: done
+  4-3-circuit-breaker-implementation: done
+  4-4-pre-trade-risk-check: done
+  4-5-position-management: done
+  epic-4-retrospective: optional
+
+  # Epic 5: Paper Trading 模拟交易
+  epic-5: done
+  5-1-trade-record-data-model: done
+  5-2-paper-trading-executor: done
+  5-3-trading-decision-flow: done
+  5-4-simulated-position-pnl-calculation: done
+  5-5-statistics-data-recording: done
+  5-6-trade-history-sync: done
+  5-7-position-sync: done
+  epic-5-retrospective: optional
+
+  # Epic 6: 预测追踪与学习日志
+  epic-6: done
+  6-1-prediction-result-validation-mechanism: done
+  6-2-accuracy-statistics: done
+  6-3-learning-log-generation: done
+  6-4-prediction-history-query-api: done
+  6-5-performance-analysis-and-insights: done
+  epic-6-retrospective: optional
+
+  # Epic 7: Dashboard 后端 API 集成
+  epic-7: done
+  7-1-fastapi-app-initialization: done
+  7-2-market-data-api: done
+  7-3-position-and-trade-api: done
+  7-4-prediction-and-statistics-api: done
+  7-5-system-status-api: done
+  7-6-frontend-api-integration: done
+  7-7-recent-activity-api: done
+  7-8-prediction-detail-drawer-component: done
+  7-9-trade-history-realtime-by-mode: done
+  epic-7-retrospective: optional
+
+  # Epic 8: 系统调度与自动化运行
+  epic-8: done
+  8-1-apscheduler-configuration: done
+  8-2-scheduled-task-configuration: done
+  8-3-main-entry-and-startup-flow: done
+  8-4-auto-recovery-mechanism: done
+  8-5-error-handling-and-alerting: done
+  8-6-run-scripts-and-process-management: done
+  epic-8-retrospective: optional
+
+  # Epic 9: Telegram 通知与远程控制
+  epic-9: done
+  9-1-telegram-bot-config-init: done
+  9-2-notification-message-sending: done
+  9-3-trade-event-notification: done
+  9-4-llm-analysis-notification: done
+  9-5-cmd-status-query: done
+  9-6-cmd-positions-query: done
+  9-7-cmd-stats-query: done
+  9-8-cmd-markets-query: done
+  9-9-cmd-history-query: done
+  9-10-cmd-predict-trigger: done
+  9-11-cmd-remote-control: done
+  9-12-message-queue-rate-limiting: done
+  epic-9-retrospective: optional
+
+  # Epic 10: 持仓退出策略
+  epic-10: done
+  10-1-sell-executor: done
+  10-2-exit-strategy-config: done
+  10-3-exit-condition-checker: done
+  10-4-exit-strategy-scheduling: done
+  10-5-exit-notification-integration: done
+  10-6-dashboard-exit-strategy-management: done
+  epic-10-retrospective: optional
