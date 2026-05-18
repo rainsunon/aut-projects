@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  role      Role     @default(CUSTOMER)
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id          Int              @id @default(autoincrement())
+  name        String
+  slug        String           @unique
+  description String?
+  price       Decimal          @db.Decimal(10, 2)
+  category    Category
+  gender      Gender
+  isActive    Boolean          @default(true)
+  deletedAt   DateTime?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  variants    ProductVariant[]
+
+  @@index([price])
+  @@index([createdAt])
+  @@index([isActive])
+}
+
+model ProductVariant {
+  id         Int         @id @default(autoincrement())
+  productId  Int
+  size       Size
+  stock      Int
+  colorId    Int
+  imageUrl   String?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+  color      Color       @relation(fields: [colorId], references: [id])
+  product    Product     @relation(fields: [productId], references: [id])
+
+  @@unique([productId, size, colorId])
+  @@index([colorId], map: "ProductVariant_colorId_fkey")
+}
+
+model Color {
+  id        Int              @id @default(autoincrement())
+  name      String           @unique
+  hexCode   String
+  createdAt DateTime         @default(now())
+  variants  ProductVariant[]
+}
+
+model CartItem {
+  id               Int            @id @default(autoincrement())
+  cartId           String
+  productVariantId Int
+  quantity         Int
+  unitPrice        Decimal        @db.Decimal(10, 2)
+  createdAt        DateTime       @default(now())
+  cart             Cart           @relation(fields: [cartId], references: [id])
+  productVariant   ProductVariant @relation(fields: [productVariantId], references: [id])
+
+  @@unique([cartId, productVariantId])
+  @@index([productVariantId], map: "CartItem_productVariantId_fkey")
+}
+
+model Cart {
+  id        String     @id @default(uuid())
+  userId    Int?
+  status    CartStatus @default(ACTIVE)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  items     CartItem[]
+}
+
+model Order {
+  id           Int         @id @default(autoincrement())
+  cartId       String
+  userId       Int?
+  status       OrderStatus @default(PENDING)
+  totalAmount  Decimal     @db.Decimal(10, 2)
+  createdAt    DateTime    @default(now())
+  contactEmail String?
+  contactName  String
+  items        OrderItem[]
+}
+
+model OrderItem {
+  id               Int            @id @default(autoincrement())
+  orderId          Int
+  productVariantId Int
+  quantity         Int
+  unitPrice        Decimal        @db.Decimal(10, 2)
+  order            Order          @relation(fields: [orderId], references: [id])
+  productVariant   ProductVariant @relation(fields: [productVariantId], references: [id])
+
+  @@index([orderId], map: "OrderItem_orderId_fkey")
+  @@index([productVariantId], map: "OrderItem_productVariantId_fkey")
+}
+
+enum Role {
+  ADMIN
+  SELLER
+  CUSTOMER
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  UNISEX
+}
+
+enum Category {
+  TSHIRT
+  SWEATSHIRT
+  JACKET
+  PANTS
+  SHOES
+}
+
+enum Size {
+  XS
+  S
+  M
+  L
+  XL
+  XXL
+}
+
+enum CartStatus {
+  ACTIVE
+  CHECKED_OUT
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+}

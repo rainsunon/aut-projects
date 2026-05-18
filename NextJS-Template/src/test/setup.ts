@@ -1,0 +1,135 @@
+import "@testing-library/jest-dom";
+import { cleanup } from "@testing-library/react";
+import { afterEach, beforeAll, afterAll, vi } from "vitest";
+
+import { server } from "./msw/server";
+
+// Node 22+ ships a partial localStorage implementation that shadows the one
+// jsdom provides. Tests exercise the full Web Storage API (clear, key,
+// length), so we install an in-memory polyfill that satisfies the contract
+// without racing with Node's built-in.
+class MemoryStorage implements Storage {
+  private store = new Map<string, string>();
+
+  get length(): number {
+    return this.store.size;
+  }
+
+  clear(): void {
+    this.store.clear();
+  }
+
+  getItem(key: string): string | null {
+    return this.store.get(key) ?? null;
+  }
+
+  key(index: number): string | null {
+    return Array.from(this.store.keys())[index] ?? null;
+  }
+
+  removeItem(key: string): void {
+    this.store.delete(key);
+  }
+
+  setItem(key: string, value: string): void {
+    this.store.set(key, value);
+  }
+}
+
+Object.defineProperty(window, "localStorage", {
+  value: new MemoryStorage(),
+  writable: true,
+  configurable: true,
+});
+Object.defineProperty(window, "sessionStorage", {
+  value: new MemoryStorage(),
+  writable: true,
+  configurable: true,
+});
+
+// Mock ResizeObserver
+class ResizeObserverMock {
+  observe = vi.fn();
+  unobserve = vi.fn();
+  disconnect = vi.fn();
+}
+
+window.ResizeObserver = ResizeObserverMock;
+
+// Mock next/navigation
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({
+    push: vi.fn(),
+    replace: vi.fn(),
+    prefetch: vi.fn(),
+    back: vi.fn(),
+    forward: vi.fn(),
+    refresh: vi.fn(),
+  }),
+  usePathname: () => "/",
+  useParams: () => ({}),
+  useSearchParams: () => new URLSearchParams(),
+  notFound: vi.fn(),
+  redirect: vi.fn(),
+}));
+
+// Mock next/headers
+vi.mock("next/headers", () => ({
+  headers: () => new Map(),
+  cookies: () => ({
+    get: vi.fn(),
+    set: vi.fn(),
+  }),
+}));
+
+// Mock i18next
+vi.mock("react-i18next", () => ({
+  useTranslation: (ns: string | string[]) => {
+    const namespace = Array.isArray(ns) ? ns[0] : ns;
+    return {
+      t: (key: string) => (namespace ? `${namespace}:${key}` : key),
+      i18n: {
+        changeLanguage: () => Promise.resolve(),
+        language: "en",
+      },
+    };
+  },
+  initReactI18next: {
+    type: "3rdParty",
+    init: vi.fn(),
+  },
+}));
+// Mock window.matchMedia
+Object.defineProperty(window, "matchMedia", {
+  writable: true,
+  value: vi.fn().mockImplementation(
+    (query: string): MediaQueryList =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(), // deprecated
+        removeListener: vi.fn(), // deprecated
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      }) as unknown as MediaQueryList,
+  ),
+});
+
+// Establish API mocking before all tests.
+beforeAll(() => {
+  server.listen({ onUnhandledRequest: "error" });
+});
+
+// Reset any request handlers that we may add during the tests,
+// so they don't affect other tests.
+afterEach(() => {
+  server.resetHandlers();
+  cleanup();
+});
+
+// Clean up after the tests are finished.
+afterAll(() => {
+  server.close();
+});

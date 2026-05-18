@@ -1,0 +1,31 @@
+# CODEOWNERS — Wedding Manager
+# =============================================================================
+# Default owner for everything
+* @RajwanYair
+
+# GitHub workflows & config — always requires review
+/.github/ @RajwanYair
+
+# Security-critical modules
+/src/services/auth.js @RajwanYair
+/src/core/config.js @RajwanYair
+/src/sections/rsvp.js @RajwanYair
+/src/core/state.js @RajwanYair
+
+# Data layer — mutations only here
+/src/repositories/ @RajwanYair
+
+# Action dispatch — thin glue layer
+/src/handlers/ @RajwanYair
+
+# Database migrations — irreversible
+/supabase/migrations/ @RajwanYair
+
+# Core CSS variables — theme changes need careful review
+/css/variables.css @RajwanYair
+
+# Entry points & docs
+/index.html @RajwanYair
+/README.md @RajwanYair
+/CHANGELOG.md @RajwanYair
+/package.json @RajwanYair

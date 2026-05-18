@@ -1,0 +1,186 @@
+{
+  "navbar": {
+    "navLogo":"Resume Builder",
+    "dark":"Dark",
+    "light":"Light",
+    "system":"System"
+  },
+  "home": {
+    "firstTitle": "Create the",
+    "secondTitle": "Perfect Resume",
+    "thirdTitle": "in Minutes",
+    "subParagraph1": "Our",
+    "subParagraph2": "resume builder",
+    "subParagraph3": "helps you design a professional resume, even if you're not very smart.",
+    "button": "Get started"
+  },
+  "resumesPage": {
+    "newResumeButton": "New Resume",
+    "title": "Your resumes",
+    "total": "Total"
+  },
+  "editorPage": {
+    "header": {
+      "title": "Design your resume",
+      "subtitle": "Follow the steps below to create your resume. Your progress will be saved automatically."
+    },
+    "steps": {
+      "GeneralInfo": "General info",
+      "PersonalInfo": "Personal info",
+      "WorkExperience": "Work experience",
+      "Education": "Education",
+      "Skills": "Skills",
+      "Summary": "Summary",
+      "Languages":"Languages"
+    },
+    "GeneralInfo": {
+      "title": "General info",
+      "subtitle": "This will not appear on your resume.",
+      "projectName": "Project name",
+      "projectNamePlaceholder": "My cool Resume",
+      "description": "Description",
+      "descriptionPlaceholder": "A resume for my next job",
+      "describe": "Describe What this resume is for."
+    },
+    "PersonalInfo": {
+      "title": "Personal info",
+      "subtitle": "Tell us about yourself.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "jobTitle": "Job title",
+      "city": "City",
+      "country": "Country",
+      "phone": "Phone",
+      "email": "Email",
+      "removeButton": "remove",
+      "photo": "Your photo"
+    },
+    "WorkExperience": {
+      "title": "Work experience",
+      "subtitle": "Add as many work experiences as you like.",
+      "jobTitle": "Job title",
+      "company": "Company",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "dateMessage1": "Leave",
+      "dateMessage2": "end date",
+      "dateMessage3": "empty if you are currently working here.",
+      "description": "Description",
+      "addWorkExperienceButton": "Add work experience",
+      "removeButton": "remove"
+    },
+    "Education": {
+      "title": "Education",
+      "subtitle": "Add as many educations as you like.",
+      "degree": "Degree",
+      "school": "School",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "removeButton": "Remove",
+      "addEducationButton": "Add education"
+    },
+    "Skills": {
+      "title": "Skills",
+      "subtitle": "What are you good at?",
+      "textareaMessage": "Separate each skill with a comma.",
+      "placeholder": "e.g. marketing, web developer, graphic design, ..."
+    },
+    "Summary": {
+      "title": "Professional summary",
+      "subtitle": "Write a short introduction for your resume.",
+      "placeholder": "A brief, engaging text about yourself"
+    },
+    "Footer": {
+      "previousStep": "Previous step",
+      "nextStep": "Next step",
+      "close": "Close",
+      "saving": "Saving...",
+      "showInputForm": "Show input form",
+      "showResumePreview": "Show resume preview"
+    },
+    "Languages": {
+      "title": "Languages",
+      "subtitle": "Add as many languages as you like.",
+      "language": "Language",
+      "level": "Level",
+      "addLanguageButton": "Add language"
+    },
+    "Links": {
+      "title": "Links",
+      "subtitle": "Add as many links as you like.",
+      "titleForm": "title",
+      "link": "link",
+      "addLinkButton": "Add link",
+      "validation": {
+        "URL_REQUIRED": "Link is required",
+        "INVALID_URL": "Must be a valid URL",
+        "TITLE_REQUIRED": "Title is required",
+        "MAX_TITLE": "Max letters is 45"
+      }
+    },
+    "Project": {
+      "title": "Projects",
+      "subtitle": "Add as many projects as you like.",
+      "project": "Project",
+      "project_name": "Project name",
+      "linkTitle":"Link title",
+      "linkURL":"Link URL",
+      "addLink":"Add link",
+      "description": "Description",
+      "addProjectButton": "Add project",
+      "removeButton": "remove",
+      "validation": {
+        "URL_REQUIRED": "Link is required",
+        "INVALID_URL": "Must be a valid URL",
+        "TITLE_REQUIRED": "Title is required",
+        "MAX_TITLE": "Max letters is 45"
+      }
+    }
+  },
+  "billingPage": {
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "manageSubscription": "Manage subscription",
+    "canceledSubscription": "Your subscription will be canceled on",
+    "billing": "Billing",
+    "yourCurrentPlan": "Your current plan"
+  },
+  "errors": {
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "couldNotSave": "Could not save changes.",
+    "retry": "Retry"
+
+  },
+  "resumeItem": {
+    "delete": "Delete",
+    "print": "Print",
+    "deleteResume": "Delete resume?",
+    "dialogDescription": "This will permanently delete this resume. This action cannot be undone.",
+    "cancel": "Cancel",
+    "noTitle": "No title",
+    "updated": "Updated on",
+    "created": "Created"
+  },
+  "resumePreview": {
+    "summary": "Summary",
+    "workExperience": "Work experience",
+    "present": "Present",
+    "education": "Education",
+    "skills": "Skills",
+    "languages":"Languages",
+    "project":"Projects",
+    "links":"Links"
+  },
+  "premiumModal": {
+    "resumeBuilder": "Resume Builder AI Premium",
+    "getPremium": "Get a premium subscription to unlock more features.",
+    "premium": "Premium",
+    "premiumPlus": "Premium Plus",
+    "getPremiumButton": "Get Premium",
+    "getPremiumPlus": "Get Premium Plus"
+  },
+  "billing": {
+    "title": "Billing Success",
+    "subtitle": "The checkout was successful and your Pro account has been activated. Enjoy!",
+    "button": "Go to resumes"
+  }
+}

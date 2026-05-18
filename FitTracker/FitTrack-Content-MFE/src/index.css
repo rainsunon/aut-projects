@@ -1,0 +1,44 @@
+/* Only load components and utilities - let the host provide base styles */
+@tailwind components;
+@tailwind utilities;
+
+/* Scoped styles for activity microfrontend */
+.activity-mf {
+  /* Use host's CSS variables, or define scoped ones if needed */
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+/* Custom scrollbar for microfrontends — matches dark zinc/emerald theme */
+.activity-mf ::-webkit-scrollbar,
+.nutrition-mf ::-webkit-scrollbar,
+.fitoai-mf ::-webkit-scrollbar {
+  width: 6px;
+}
+
+.activity-mf ::-webkit-scrollbar-track,
+.nutrition-mf ::-webkit-scrollbar-track,
+.fitoai-mf ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.activity-mf ::-webkit-scrollbar-thumb,
+.nutrition-mf ::-webkit-scrollbar-thumb,
+.fitoai-mf ::-webkit-scrollbar-thumb {
+  background: rgb(39, 39, 42); /* zinc-800 — subtle against zinc-950 */
+  border-radius: 9999px;
+}
+
+.activity-mf ::-webkit-scrollbar-thumb:hover,
+.nutrition-mf ::-webkit-scrollbar-thumb:hover,
+.fitoai-mf ::-webkit-scrollbar-thumb:hover {
+  background: rgb(16, 185, 129); /* emerald-500 — accent on hover */
+}
+
+/* Firefox scrollbar */
+.activity-mf *,
+.nutrition-mf *,
+.fitoai-mf * {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(39, 39, 42) transparent; /* thumb track — zinc-800 / transparent */
+}
+

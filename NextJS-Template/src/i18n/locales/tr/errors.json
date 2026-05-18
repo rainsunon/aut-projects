@@ -1,0 +1,45 @@
+{
+  "fillAllFields": "Lütfen tüm alanları doldurun.",
+  "loginFailed": "Giriş başarısız. Lütfen bilgilerinizi kontrol edin.",
+  "genericError": "Giriş yapılırken bir hata oluştu.",
+  "registrationFailed": "Kayıt işlemi başarısız. Lütfen tekrar deneyin.",
+  "VALIDATION_ERROR": "Doğrulama Hatası",
+  "INTERNAL_SERVER_ERROR": "Sunucu Hatası",
+  "RESOURCE_NOT_FOUND": "Kaynak Bulunamadı",
+  "INVALID_TOKEN": "Geçersiz veya süresi dolmuş token",
+  "INSUFFICIENT_PERMISSIONS": "Yetersiz İzin",
+  "RESOURCE_CONFLICT": "Kaynak Çakışması",
+  "RATE_LIMIT_EXCEEDED": "İstek Sınırı Aşıldı",
+  "error": {
+    "user": {
+      "role_invalid": "Belirtilen rol geçersiz.",
+      "not_found": "Kullanıcı bulunamadı.",
+      "email_exists": "Bu e-posta adresi zaten kullanımda.",
+      "invalid_credentials": "Geçersiz e-posta veya şifre.",
+      "invalid_password": "Geçersiz şifre.",
+      "user_inactive": "Kullanıcı hesabı aktif değil.",
+      "email_not_verified": "E-posta adresi doğrulanmadı.",
+      "invalid_verification_token": "Geçersiz doğrulama token'ı.",
+      "invalid_email_domain": "Bu e-posta alan adı posta alamıyor.",
+      "disposable_email_not_allowed": "Geçici e-posta adresleri kabul edilmez."
+    },
+    "auth": {
+      "refresh_token_missing": "Yenileme token'ı eksik.",
+      "invalid_current_password": "Mevcut şifre yanlış."
+    },
+    "account": {
+      "already_deactivated": "Hesabınız zaten silinmek üzere planlanmış.",
+      "not_deactivated": "Hesabınız aktif — iptal edilecek bir işlem yok.",
+      "deletion_expired": "Bu hesabın bekleme süresi dolmuş.",
+      "suspended": "Hesabınız yönetici tarafından askıya alındı.",
+      "already_suspended": "Bu kullanıcı zaten askıda.",
+      "not_suspended": "Bu kullanıcı askıda değil."
+    },
+    "admin": {
+      "cannot_modify_self": "Yöneticiler kendi hesaplarını bu panelden değiştiremez.",
+      "cannot_delete_self": "Yöneticiler kendilerini silemez.",
+      "cannot_demote_last_admin": "Son aktif yöneticinin rolünü düşüremezsiniz.",
+      "cannot_delete_last_admin": "Son aktif yöneticiyi silemezsiniz."
+    }
+  }
+}

@@ -25,6 +25,15 @@ export const DEPARTMENT_OPTIONS = DEPARTMENTS.map((dept) => ({ value: dept, labe
 
 export const BASE_URL = 'http://localhost:8000/api';
 
+export const AUTH_FILE = 'auth.json';
+
+export const AUTH = {
+  EMAIL: process.env.TEST_USER_EMAIL ?? 'admin@university.edu',
+  PASSWORD: process.env.TEST_USER_PASSWORD ?? 'password123',
+  LOGIN_API: `${BASE_URL}/auth/login`,
+  LOGIN_PAGE: '/login',
+} as const;
+
 export const ROUTES = {
   DASHBOARD: '/',
   SUBJECTS_LIST: '/subjects',

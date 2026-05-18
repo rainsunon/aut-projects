@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer utilities {
+  .scrollbar-hide {
+    scrollbar-width: none; /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+  }
+}
+
+:root {
+  --text-primary: #000000; /* Example color */
+  /* --background: #3572ef; */
+  --background: rgb(249 250 251 / var(--tw-bg-opacity, 1));
+  /* --border-secondary: #cccccc; */
+  --background-secondary: rgb(53, 114, 239, 0.3);
+  --secondary-color: #3572ef;
+  --secondary-hover: #3abef9;
+  /* --footer-bg: #413877; */
+  --footer-bg: #043873;
+  /* --input-bg: #f9f9f9; or dark version */
+}
+html {
+  scroll-behavior: smooth;
+}
+
+.bg-background {
+  /* background-color: var(--background-secondary); */
+}
+
+a {
+  text-decoration: none;
+}
+
+.mainLayout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+footer {
+  margin-top: auto;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  /* For Internet Explorer and Edge */
+  scrollbar-width: none;
+  /* For Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+  /* For Chrome, Safari, and Opera */
+}
+/* .bg-background {
+  background-color: var(--background-color);
+}
+
+.nav-link {
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--primary-color);
+}
+
+/* Button styles */
+/* .btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--hover-color);
+}
+
+.btn-outline {
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-danger {
+  background-color: var(--danger-color);
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c53030; /* Darker red */

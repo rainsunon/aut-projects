@@ -1,0 +1,61 @@
+import type { Transaction } from '../types/finance.types';
+
+export const mockTransactions: Transaction[] = [
+  // --- APRIL 2026 ---
+  { id: '50', date: '2026-04-05', description: 'Saravana Bhavan Dinner', category: 'Food', amount: 950.00, type: 'expense' },
+  { id: '49', date: '2026-04-04', description: 'Bharat Petroleum - OMR', category: 'Transportation', amount: 1500.00, type: 'expense' },
+  { id: '48', date: '2026-04-03', description: 'IPL Ticket - CSK vs MI', category: 'Entertainment', amount: 3500.00, type: 'expense' },
+  { id: '47', date: '2026-04-02', description: 'Aavin Milk & Curd', category: 'Food', amount: 180.00, type: 'expense' },
+  { id: '46', date: '2026-04-01', description: 'Zoho Corp Salary', category: 'Income', amount: 75000.00, type: 'income' },
+  { id: '45', date: '2026-04-01', description: 'Rent - Sholinganallur', category: 'Housing', amount: 18000.00, type: 'expense' },
+
+  // --- MARCH 2026 ---
+  { id: '44', date: '2026-03-30', description: 'TANGEDCO Electricity Bill', category: 'Housing', amount: 3200.00, type: 'expense' },
+  { id: '43', date: '2026-03-28', description: 'PVR Sathyam Cinemas', category: 'Entertainment', amount: 850.00, type: 'expense' },
+  { id: '42', date: '2026-03-27', description: 'Chennai Metro Recharge', category: 'Transportation', amount: 500.00, type: 'expense' },
+  { id: '41', date: '2026-03-25', description: 'Freelance - Shopify Project', category: 'Income', amount: 12000.00, type: 'income' },
+  { id: '40', date: '2026-03-24', description: 'Madras Coffee House', category: 'Food', amount: 120.00, type: 'expense' },
+  { id: '39', date: '2026-03-22', description: 'Phoenix Marketcity Shopping', category: 'Entertainment', amount: 5600.00, type: 'expense' },
+  { id: '38', date: '2026-03-20', description: 'Pazhamudir Nilayam', category: 'Food', amount: 1400.00, type: 'expense' },
+  { id: '37', date: '2026-03-18', description: 'Slam Fitness Gym', category: 'Entertainment', amount: 2500.00, type: 'expense' },
+  { id: '36', date: '2026-03-15', description: 'Dividends - TCS Shares', category: 'Income', amount: 3500.00, type: 'income' },
+  { id: '35', date: '2026-03-14', description: 'FastTrack Call Taxi', category: 'Transportation', amount: 450.00, type: 'expense' },
+  { id: '34', date: '2026-03-12', description: 'Junior Kuppanna Lunch', category: 'Food', amount: 880.00, type: 'expense' },
+  { id: '33', date: '2026-03-10', description: 'ACT Fibernet Bill', category: 'Housing', amount: 1149.00, type: 'expense' },
+  { id: '32', date: '2026-03-08', description: 'Amazon Prime', category: 'Entertainment', amount: 299.00, type: 'expense' },
+  { id: '31', date: '2026-03-05', description: 'Metro Water Charges', category: 'Housing', amount: 350.00, type: 'expense' },
+  { id: '30', date: '2026-03-03', description: 'Nilgiris Supermarket', category: 'Food', amount: 3200.00, type: 'expense' },
+  { id: '29', date: '2026-03-01', description: 'Zoho Corp Salary', category: 'Income', amount: 75000.00, type: 'income' },
+  { id: '28', date: '2026-03-01', description: 'Rent - Sholinganallur', category: 'Housing', amount: 18000.00, type: 'expense' },
+
+  // --- FEBRUARY 2026 ---
+  { id: '27', date: '2026-02-28', description: 'Dindigul Thalappakatti', category: 'Food', amount: 1450.00, type: 'expense' },
+  { id: '26', date: '2026-02-26', description: 'Indane Gas Refill', category: 'Housing', amount: 950.00, type: 'expense' },
+  { id: '25', date: '2026-02-25', description: 'Sell Old Bike (OLX)', category: 'Income', amount: 28000.00, type: 'income' },
+  { id: '24', date: '2026-02-24', description: 'Disney+ Hotstar', category: 'Entertainment', amount: 499.00, type: 'expense' },
+  { id: '23', date: '2026-02-22', description: 'Parveen Travels Booking', category: 'Transportation', amount: 1800.00, type: 'expense' },
+  { id: '22', date: '2026-02-20', description: 'MedPlus Pharmacy', category: 'Housing', amount: 840.00, type: 'expense' },
+  { id: '21', date: '2026-02-18', description: 'ECR Weekend Drive Fuel', category: 'Transportation', amount: 2500.00, type: 'expense' },
+  { id: '20', date: '2026-02-16', description: 'Adyar Ananda Bhavan', category: 'Food', amount: 620.00, type: 'expense' },
+  { id: '19', date: '2026-02-15', description: 'Incentive Bonus', category: 'Income', amount: 15000.00, type: 'income' },
+  { id: '18', date: '2026-02-14', description: 'Marina Beach Snacks', category: 'Food', amount: 350.00, type: 'expense' },
+  { id: '17', date: '2026-02-12', description: 'Pothys T-Nagar Shopping', category: 'Entertainment', amount: 8500.00, type: 'expense' },
+  { id: '16', date: '2026-02-10', description: 'Tony & Guy Haircut', category: 'Entertainment', amount: 1200.00, type: 'expense' },
+  { id: '15', date: '2026-02-09', description: 'Rose Milk - Kalathi Press', category: 'Food', amount: 80.00, type: 'expense' },
+  { id: '14', date: '2026-02-08', description: 'Airtel Postpaid Bill', category: 'Housing', amount: 899.00, type: 'expense' },
+  { id: '13', date: '2026-02-07', description: 'MTC Bus Pass', category: 'Transportation', amount: 1000.00, type: 'expense' },
+  { id: '12', date: '2026-02-05', description: 'Sree Karivalan Temple Gift', category: 'Entertainment', amount: 1000.00, type: 'expense' },
+  { id: '11', date: '2026-02-04', description: 'Zepto Grocery Delivery', category: 'Food', amount: 920.00, type: 'expense' },
+  { id: '10', date: '2026-02-03', description: 'Big Bazaar Groceries', category: 'Food', amount: 4800.00, type: 'expense' },
+  { id: '09', date: '2026-02-02', description: 'Chennai Corporation Tax', category: 'Housing', amount: 2400.00, type: 'expense' },
+  { id: '08', date: '2026-02-01', description: 'Zoho Corp Salary', category: 'Income', amount: 75000.00, type: 'income' },
+  { id: '07', date: '2026-02-01', description: 'Rent - Sholinganallur', category: 'Housing', amount: 18000.00, type: 'expense' },
+
+  // --- ADDITIONAL ---
+  { id: '06', date: '2026-02-10', description: 'Nalli Silks Gift', category: 'Entertainment', amount: 4500.00, type: 'expense' },
+  { id: '05', date: '2026-02-12', description: 'ACT Fibernet Bill', category: 'Housing', amount: 1149.00, type: 'expense' },
+  { id: '04', date: '2026-02-14', description: 'Spencer Plaza Visit', category: 'Entertainment', amount: 500.00, type: 'expense' },
+  { id: '03', date: '2026-02-18', description: 'Toll Gate - Akkarai', category: 'Transportation', amount: 100.00, type: 'expense' },
+  { id: '02', date: '2026-02-20', description: 'Laundry - Washman', category: 'Housing', amount: 1200.00, type: 'expense' },
+  { id: '01', date: '2026-02-25', description: 'Interest Credit - SBI', category: 'Income', amount: 1450.00, type: 'income' },
+];

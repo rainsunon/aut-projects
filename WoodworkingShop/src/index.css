@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode — use `.dark &` so dark: utilities gain an extra class
+   of specificity (0,2,0) vs plain utilities (0,1,0), making them cascade-safe
+   regardless of Tailwind's internal generation order. */
+@custom-variant dark (.dark &);
+
+@theme {
+  --color-wood-50: #fdf8f0;
+  --color-wood-100: #f5ead6;
+  --color-wood-200: #e8d4ab;
+  --color-wood-300: #d4b87a;
+  --color-wood-400: #c49a4e;
+  --color-wood-500: #a67c2e;
+  --color-wood-600: #7c5c22;
+  --color-wood-700: #5a4218;
+  --color-wood-800: #3d2d10;
+  --color-wood-900: #241a0a;
+
+  --color-primary: #a67c2e;
+  --color-surface: #fdf8f0;
+  --color-surface-dark: #1a1510;
+}
+
+/* RTL support */
+[dir='rtl'] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Sprint 170 — hidden in screen, visible only during print */
+.print-only-header {
+  display: none;
+}
+
+/* Hide scrollbar for tab overflow */
+/* stylelint-disable-next-line property-no-unknown */
+.scrollbar-none {
+  /* Modern browsers (Chrome 121+, Firefox 64+, Edge 79+) */
+  scrollbar-width: none;
+  /* IE / old Edge */
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  /* WebKit / Chromium < 121, Safari */
+  display: none;
+}
+
+/* Mobile bottom sheet animation */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.animate-slide-up {
+  animation: slide-up 0.25s ease-out;
+}
+
+/* Toast fade-in */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+/* ─── Print-friendly styles ─── */
+@media print {
+  /* Set page margins and size (Sprint 111) */
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  /* Force light theme on paper even if user has dark mode on (Sprint 111) */
+  html.dark,
+  .dark {
+    /* Modern browsers */
+    color-scheme: light !important;
+    /* Fallback for browsers without color-scheme support */
+    background-color: #fff !important;
+    color: #000 !important;
+  }
+  .dark *,
+  html.dark * {
+    background-color: transparent !important;
+    color: black !important;
+    border-color: #999 !important;
+  }
+
+  /* Reset background colors for paper */
+  body,
+  html {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Hide non-essential UI */
+  header,
+  nav,
+  aside,
+  [data-print='hide'],
+  button:not([data-print='show']),
+  .no-print {
+    display: none !important;
+  }
+
+  /* Full-width main content */
+  main {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Make tables print-friendly */
+  table {
+    font-size: 10pt !important;
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+  th,
+  td {
+    border: 0.5pt solid #999 !important;
+    padding: 4pt 6pt !important;
+  }
+  th {
+    background: #eee !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* SVG previews scale to fit page */
+  svg {
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 400pt !important;
+  }
+
+  /* Avoid page breaks inside key elements */
+  tr,
+  .print-keep {
+    break-inside: avoid;
+  }
+
+  /* Page-break helpers (Sprint 111) */
+  .print-page-break {
+    break-after: page;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  img,
+  svg {
+    break-inside: avoid;
+  }
+
+  /* Force color printing for cut sheets */
+  rect,
+  line,
+  text {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Sprint 127 — Assembly guide print mode:
+     Force all steps visible regardless of pagination state,
+     and give each step a clean page boundary when long. */
+  [data-assembly-step] {
+    display: block !important;
+    break-inside: avoid;
+    margin-bottom: 12pt;
+  }
+  [data-assembly-controls] {
+    display: none !important;
+  }
+
+  /* Sprint 151 — Cut sheet print mode:
+     When printing from the Optimizer tab, each sheet card breaks to its own page.
+     Panels (notes, offcuts, shopping list) are hidden during print — only SVG sheets shown. */
+  [data-print-sheets] {
+    display: block !important;
+  }
+  [data-print-sheets] > * {
+    break-inside: avoid;
+    break-after: page;
+    margin-bottom: 0 !important;
+  }
+  [data-print-sheets] > *:last-child {
+    break-after: auto;
+  }
+
+  /* Sprint 170 — print-only header showing project name and date */
+  .print-only-header {
+    display: block !important;
+    font-size: 11pt;
+    font-weight: bold;
+    color: black !important;
+    border-bottom: 1pt solid #999;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+  }
+}

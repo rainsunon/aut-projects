@@ -1,0 +1,19 @@
+# CODEOWNERS
+# =============================================================================
+# WoodworkingShop — Cabinet Planner SPA
+# =============================================================================
+
+# Default: all files
+* @RajwanYair
+
+# CI/CD and configs
+/.github/                   @RajwanYair
+/.vscode/                   @RajwanYair
+
+# Core engine
+/src/engine/                @RajwanYair
+
+# Build config
+/vite.config.ts             @RajwanYair
+/tsconfig*.json             @RajwanYair
+/eslint.config.js           @RajwanYair

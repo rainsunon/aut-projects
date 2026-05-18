@@ -16,7 +16,8 @@
     "pages/**/*.ts",
     "helpers/**/*.ts",
     "data/**/*.ts",
-    "playwright.config.ts"
+    "playwright.config.ts",
+    "global-setup.ts"
   ],
   "exclude": ["node_modules"]
 }

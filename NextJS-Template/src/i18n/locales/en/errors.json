@@ -1,0 +1,45 @@
+{
+  "fillAllFields": "Please fill in all fields.",
+  "loginFailed": "Login failed. Please check your credentials.",
+  "genericError": "An error occurred while logging in.",
+  "registrationFailed": "Registration failed. Please try again.",
+  "VALIDATION_ERROR": "Validation Error",
+  "INTERNAL_SERVER_ERROR": "Internal Server Error",
+  "RESOURCE_NOT_FOUND": "Resource Not Found",
+  "INVALID_TOKEN": "Invalid or expired token",
+  "INSUFFICIENT_PERMISSIONS": "Insufficient Permissions",
+  "RESOURCE_CONFLICT": "Resource Conflict",
+  "RATE_LIMIT_EXCEEDED": "Rate Limit Exceeded",
+  "error": {
+    "user": {
+      "role_invalid": "Invalid role specified.",
+      "not_found": "User not found.",
+      "email_exists": "Email already exists.",
+      "invalid_credentials": "Invalid email or password.",
+      "invalid_password": "Invalid password.",
+      "user_inactive": "User is inactive.",
+      "email_not_verified": "Email address is not verified.",
+      "invalid_verification_token": "Invalid verification token.",
+      "invalid_email_domain": "This email domain cannot receive mail.",
+      "disposable_email_not_allowed": "Disposable email addresses are not allowed."
+    },
+    "auth": {
+      "refresh_token_missing": "Refresh token is missing.",
+      "invalid_current_password": "Current password is incorrect."
+    },
+    "account": {
+      "already_deactivated": "Your account is already scheduled for deletion.",
+      "not_deactivated": "Your account is active — nothing to cancel.",
+      "deletion_expired": "This account's grace window has expired.",
+      "suspended": "Your account has been suspended by an administrator.",
+      "already_suspended": "This user is already suspended.",
+      "not_suspended": "This user is not suspended."
+    },
+    "admin": {
+      "cannot_modify_self": "Administrators cannot modify their own account from this panel.",
+      "cannot_delete_self": "Administrators cannot delete themselves.",
+      "cannot_demote_last_admin": "You cannot demote the last active administrator.",
+      "cannot_delete_last_admin": "You cannot delete the last active administrator."
+    }
+  }
+}

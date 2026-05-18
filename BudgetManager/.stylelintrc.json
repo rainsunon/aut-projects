@@ -1,0 +1,12 @@
+{
+    "extends": [
+        "../tooling/stylelint/base.json",
+        "stylelint-config-standard"
+    ],
+    "rules": {
+        "selector-class-pattern": null,
+        "custom-property-pattern": null,
+        "declaration-empty-line-before": null,
+        "at-rule-no-unknown": [true, { "ignoreAtRules": ["layer"] }]
+    }
+}

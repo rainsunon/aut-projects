@@ -1,0 +1,158 @@
+<div class="card">
+        <div class="card-header">
+          <span class="icon">🏪</span> <span data-i18n="vendors_title">ספקים ותשלומים</span>
+          <div class="section-toolbar-start" id="vendorAdminBar">
+            <button class="btn btn-primary btn-small" data-action="openAddVendorModal">
+              <span>➕</span> <span data-i18n="vendor_add">הוסף ספק</span>
+            </button>
+            <!-- S24.2 Export vendor payments CSV -->
+            <button class="btn btn-ghost btn-small u-mr-xs" data-action="exportVendorPaymentsCSV" data-i18n="export_vendor_payments">📊 ייצוא תשלומים</button>
+            <!-- S419: Import vendors from CSV -->
+            <button class="btn btn-ghost btn-small u-mr-xs" data-action="importVendorsCSV" data-i18n="import_vendors_csv">📥 ייבוא ספקים</button>
+            <!-- S23.5 Overdue chip -->
+            <span id="vendorOverdueChip" class="badge badge--danger" hidden></span>
+            <!-- S605: Inbox unread chip -->
+            <span id="vendorInboxChip" class="badge badge--info" hidden></span>
+          </div>
+        </div>
+        <div class="vendor-total-banner" id="vendorTotalBanner"></div>
+        <div class="table-responsive">
+          <table class="guest-table vendor-table" id="vendorList">
+            <thead>
+              <tr>
+                <th data-i18n="label_vendor_category">קטגוריה</th>
+                <th data-i18n="label_vendor_name">שם הספק</th>
+                <th data-i18n="label_vendor_phone">טלפון</th>
+                <th data-i18n="label_vendor_price">מחיר (₪)</th>
+                <th data-i18n="label_vendor_paid">שולם (₪)</th>
+                <th data-i18n="label_vendor_notes">הערות</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="vendorTableBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="vendorsEmpty" hidden>
+          <div class="icon">🏪</div>
+          <p data-i18n="vendors_empty">עדיין לא הוספת ספקים.</p>
+        </div>
+      </div>
+
+<!-- C1: Vendor Payment Timeline by Category (vendor-analytics.js, Sprint 45) -->
+<div class="card">
+  <div class="card-header">
+    <span class="icon">💳</span>
+    <span data-i18n="vendor_payment_timeline_title">התקדמות תשלומים לספקים</span>
+  </div>
+  <div id="vendorPaymentTimeline" class="analytics-funnel"></div>
+</div>
+
+<!-- S147: Vendor Payment Timeline + Top Vendors (vendor-timeline.js, Sprint 122) -->
+<div class="card">
+  <div class="card-header">
+    <span class="icon">📈</span>
+    <span data-i18n="vendor_spend_timeline_title">ציר זמן תשלומים</span>
+  </div>
+  <div id="vendorSpendTimeline"></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="icon">🏆</span>
+    <span data-i18n="vendor_top_cost_title">ספקים מובילים לפי עלות</span>
+  </div>
+  <div id="vendorTopCost"></div>
+</div>
+
+<!-- S692: Negotiation panel -->
+<div class="card" id="vendorNegotiatePanel">
+  <div class="card-header">
+    <span class="icon">🤝</span>
+    <span data-i18n="vendor_negotiate_title">ניהול משא ומתן</span>
+  </div>
+  <div style="padding:1rem">
+    <div class="form-group">
+      <label for="negotiateVendorSelect" data-i18n="vendor_negotiate_vendor">ספק</label>
+      <select id="negotiateVendorSelect"></select>
+    </div>
+    <div class="form-group" style="display:flex;gap:0.5rem">
+      <div style="flex:1">
+        <label for="negotiateBudget" data-i18n="vendor_negotiate_budget">תקציב מקסימלי (₪)</label>
+        <input id="negotiateBudget" type="number" min="0" step="100" />
+      </div>
+      <div style="flex:1">
+        <label for="negotiateOffer" data-i18n="vendor_negotiate_offer">הצעה ראשונה (₪)</label>
+        <input id="negotiateOffer" type="number" min="0" step="100" />
+      </div>
+    </div>
+    <div style="display:flex;gap:0.5rem">
+      <button class="btn btn-primary btn-small" data-action="startVendorNegotiation">
+        <span>🚀</span> <span data-i18n="vendor_negotiate_start">התחל משא ומתן</span>
+      </button>
+      <button class="btn btn-secondary btn-small" data-action="submitVendorOffer">
+        <span>💬</span> <span data-i18n="vendor_negotiate_submit">שלח הצעה</span>
+      </button>
+    </div>
+    <div id="vendorNegotiateResult" style="margin-top:0.75rem;font-size:0.875rem"></div>
+  </div>
+</div>
+
+<!-- S692: Vendor timeline summary -->
+<div class="card" id="vendorTimelineSummaryCard">
+  <div class="card-header">
+    <span class="icon">📅</span>
+    <span data-i18n="vendor_timeline_summary_title">סיכום ציר זמן ספקים</span>
+  </div>
+  <div id="vendorTimelineSummary"></div>
+</div>
+
+<!-- S693: Payment schedule generator -->
+<div class="card" id="vendorPayScheduleCard">
+  <div class="card-header">
+    <span class="icon">💳</span>
+    <span data-i18n="vendor_pay_schedule_title">לוח תשלומים לספקים</span>
+  </div>
+  <div style="padding:1rem">
+    <div class="form-group" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:flex-end">
+      <div style="flex:1;min-width:120px">
+        <label for="paySchedVendor" data-i18n="vendor_pay_sched_vendor">ספק</label>
+        <select id="paySchedVendor"></select>
+      </div>
+      <div style="flex:1;min-width:100px">
+        <label for="paySchedInstallments" data-i18n="vendor_pay_sched_installments">מספר תשלומים</label>
+        <input id="paySchedInstallments" type="number" min="1" max="24" value="3" />
+      </div>
+      <div style="flex:1;min-width:100px">
+        <label for="paySchedIntervalDays" data-i18n="vendor_pay_sched_interval">מרווח (ימים)</label>
+        <input id="paySchedIntervalDays" type="number" min="1" max="365" value="30" />
+      </div>
+      <button class="btn btn-primary btn-small" data-action="generatePaymentSchedule" style="align-self:flex-end">
+        <span>📋</span> <span data-i18n="vendor_pay_sched_generate">צור לוח</span>
+      </button>
+    </div>
+    <div id="vendorPayScheduleResult" style="margin-top:0.75rem;font-size:0.875rem"></div>
+  </div>
+</div>
+
+<!-- S697: Stripe Connect onboarding + receipt -->
+<div class="card" id="vendorStripePanel">
+  <div class="card-header">
+    <span class="icon">💳</span>
+    <span data-i18n="vendor_stripe_title">Stripe Connect — גביית תשלומים מספקים</span>
+  </div>
+  <div style="padding:1rem">
+    <div class="form-group" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:flex-end">
+      <div style="flex:1;min-width:160px">
+        <label for="stripeVendorSelect" data-i18n="vendor_stripe_select">ספק לחיבור</label>
+        <select id="stripeVendorSelect"></select>
+      </div>
+      <button class="btn btn-primary btn-small" data-action="setupVendorStripe" style="align-self:flex-end">
+        <span>⚡</span> <span data-i18n="vendor_stripe_setup">הגדר Stripe</span>
+      </button>
+      <button class="btn btn-secondary btn-small" data-action="generateVendorReceipt" style="align-self:flex-end">
+        <span>🧾</span> <span data-i18n="vendor_stripe_receipt">הנפק קבלה</span>
+      </button>
+    </div>
+    <div id="vendorStripeResult" style="margin-top:0.75rem;font-size:0.875rem;white-space:pre-wrap"></div>
+  </div>
+</div>
